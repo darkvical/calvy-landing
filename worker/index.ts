@@ -1,9 +1,10 @@
 /**
- * POST /api/cotizar — Cloudflare Pages Function.
- * Recibe el formulario de cotización y lo envía por correo con Resend.
- * Secreto requerido: RESEND_API_KEY (variables de entorno de Cloudflare Pages).
+ * Worker de calvy.pe. Los archivos estáticos (dist/) los sirve Cloudflare directo;
+ * este código solo atiende POST /api/cotizar: recibe el formulario y lo envía con Resend.
+ * Secreto requerido: RESEND_API_KEY (Settings → Variables and Secrets del Worker).
  */
 interface Env {
+  ASSETS: Fetcher;
   RESEND_API_KEY?: string;
   COTIZAR_DESTINO?: string;
   COTIZAR_REMITENTE?: string;
@@ -67,7 +68,7 @@ function validar(c: Record<string, string>): { datos?: Datos; error?: string } {
   return { datos };
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+async function cotizar(request: Request, env: Env): Promise<Response> {
   let campos: Record<string, string>;
   try {
     campos = await leer(request);
@@ -133,4 +134,17 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   return responder(request, true);
-};
+}
+
+export default {
+  async fetch(request, env): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api/cotizar') {
+      if (request.method !== 'POST') {
+        return new Response('Método no permitido', { status: 405, headers: { Allow: 'POST' } });
+      }
+      return cotizar(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  },
+} satisfies ExportedHandler<Env>;

@@ -88,7 +88,10 @@ Cloudflare Pages conectado al repositorio de GitHub: comando `npm run build`, sa
 - **Ilustraciones en SVG, no WebP:** los SVG pesan entre 1 y 4 KB, son nítidos en cualquier pantalla y no necesitan procesamiento.
 - **Inter variable:** un solo archivo woff2 (48 KB) cubre los pesos 400 a 700.
 - **CSS incrustado** (`inlineStylesheets: 'always'`) para no bloquear el renderizado. Lighthouse móvil local: 100 en las cuatro categorías.
-- **Analítica:** el beacon se activa desde el panel de Pages. `PUBLIC_CF_BEACON_TOKEN` es opcional.
+- **Analítica:** el beacon se activa desde el panel de Cloudflare. `PUBLIC_CF_BEACON_TOKEN` es opcional.
+
+### 12. Workers con archivos estáticos en lugar de Pages
+El panel de Cloudflare ya lleva la importación desde GitHub a Workers, que es la opción recomendada para proyectos nuevos. El sitio sigue siendo estático: `wrangler.jsonc` publica `dist/` como assets (con `404-page` y `auto-trailing-slash`) y el Worker `worker/index.ts` solo atiende `/api/cotizar` (`run_worker_first: ["/api/*"]`). La lógica del formulario no cambió. Sigue en el plan gratuito. Donde este documento dice "Pages Function" o "panel de Pages", hoy aplica al Worker `calvy-landing`.
 
 ## Risks / Trade-offs
 

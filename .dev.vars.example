@@ -1,4 +1,4 @@
-# Copia este archivo a .dev.vars para probar la función localmente con `npm run pages:dev`.
+# Copia este archivo a .dev.vars para probar el Worker localmente con `npm run worker:dev`.
 RESEND_API_KEY=re_xxxxxxxx
 # Opcional: redirigir los correos de prueba
 # COTIZAR_DESTINO=tu-correo@ejemplo.com

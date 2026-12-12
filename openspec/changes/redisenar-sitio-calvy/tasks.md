@@ -49,9 +49,10 @@
 
 ## 7. Despliegue (con el usuario)
 
-- [ ] 7.1 Crear el proyecto en Cloudflare Pages desde el repo (build `npm run build`, salida `dist`, variable `NODE_VERSION=24`) y revisar el preview `*.pages.dev`
-- [ ] 7.2 Verificar `calvy.pe` en Resend (registros TXT/DKIM, sin tocar MX) y cargar el secreto `RESEND_API_KEY` en Pages
+- [x] 6.5 Migrar de Pages Function a Worker con archivos estáticos (`wrangler.jsonc`, `worker/index.ts`) y repetir las pruebas locales con `wrangler dev`
+- [ ] 7.1 Crear el Worker `calvy-landing` desde el repo (build `npm run build`, deploy `npx wrangler deploy`, variable `NODE_VERSION=24`) y revisar el preview `*.workers.dev`
+- [ ] 7.2 Verificar `calvy.pe` en Resend (registros TXT/DKIM, sin tocar MX) y cargar el secreto `RESEND_API_KEY` en el Worker
 - [ ] 7.3 Enviar una solicitud de prueba desde el preview y confirmar que llega a `contacto@calvy.pe`
-- [ ] 7.4 Activar Cloudflare Web Analytics desde el panel del proyecto de Pages (inyecta el beacon automáticamente; `PUBLIC_CF_BEACON_TOKEN` solo si se prefiere el token manual)
-- [ ] 7.5 Agregar los dominios `calvy.pe` y `www.calvy.pe` (redirección a la raíz) en Pages y confirmar que los MX siguen intactos y el correo llega
+- [ ] 7.4 Activar Cloudflare Web Analytics para el sitio (con dominio propio en Cloudflare se inyecta solo; `PUBLIC_CF_BEACON_TOKEN` si se prefiere el token manual)
+- [ ] 7.5 Agregar los dominios `calvy.pe` y `www.calvy.pe` (redirección a la raíz) como Custom domains del Worker y confirmar que los MX siguen intactos y el correo llega
 - [ ] 7.6 Revisión del sitio desplegado con el usuario y anotación de los ajustes para un change posterior

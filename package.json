@@ -10,7 +10,7 @@
     "build": "astro build && node scripts/check-placeholders.mjs",
     "preview": "astro preview",
     "check:placeholders": "node scripts/check-placeholders.mjs",
-    "pages:dev": "wrangler pages dev dist"
+    "worker:dev": "wrangler dev"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

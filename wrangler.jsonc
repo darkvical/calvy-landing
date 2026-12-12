@@ -1,0 +1,16 @@
+// Cloudflare Workers con archivos estáticos. El secreto RESEND_API_KEY se carga en el panel
+// (Workers & Pages → calvy-landing → Settings → Variables and Secrets), nunca aquí.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "calvy-landing",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
