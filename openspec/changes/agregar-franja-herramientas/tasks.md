@@ -19,4 +19,4 @@
 - [x] 4.1 `npm run build` sin errores ni placeholders y sin referencias a `PLANEO`
 - [x] 4.2 Revisar a 360, 390 y 1440 px que no haya desborde, el orden Nosotros → Herramientas → Cotizar, y que no haya peticiones a los dominios de las apps al cargar
 - [x] 4.3 Lighthouse móvil: mantener 100 en Performance, Accessibility, Best Practices y SEO (mínimo 95)
-- [ ] 4.4 Push a `main` y verificar la sección y el pie en calvy.pe
+- [x] 4.4 Push a `main` y verificar la sección y el pie en calvy.pe
