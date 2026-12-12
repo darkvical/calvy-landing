@@ -55,4 +55,4 @@
 - [x] 7.3 Enviar una solicitud de prueba desde el preview y confirmar que llega a `contacto@calvy.pe`
 - [x] 7.4 Activar Cloudflare Web Analytics para el sitio (con dominio propio en Cloudflare se inyecta solo; `PUBLIC_CF_BEACON_TOKEN` si se prefiere el token manual)
 - [x] 7.5 Agregar los dominios `calvy.pe` y `www.calvy.pe` (redirección a la raíz) como Custom domains del Worker y confirmar que los MX siguen intactos y el correo llega
-- [ ] 7.6 Revisión del sitio desplegado con el usuario y anotación de los ajustes para un change posterior
+- [x] 7.6 Revisión del sitio desplegado con el usuario y anotación de los ajustes para un change posterior
