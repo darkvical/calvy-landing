@@ -1,0 +1,59 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Forma from './Forma.astro';
+import { PASOS } from '../data/sitio';
+---
+<section id="proceso" class="seccion proceso">
+  <div class="contenedor pila">
+    <div class="cabeza">
+      <Eyebrow color="var(--coral)" claro>Cómo trabajamos</Eyebrow>
+      <h2 class="titulo">De la idea a la entrega, en cinco pasos</h2>
+    </div>
+    <ol class="pasos">
+      {PASOS.map((p, i) => (
+        <li>
+          <Forma forma={p.forma} color={p.color} size={48} numero={i + 1} numColor={p.numColor} />
+          <p class="nombre titulo">{p.titulo}</p>
+          <p class="detalle">{p.detalle}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proceso {
+    background: var(--marino);
+    color: var(--blanco);
+  }
+  .pila {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .cabeza {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pasos {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 32px 24px;
+  }
+  .pasos li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nombre {
+    margin-top: 6px;
+    font-size: 18px;
+  }
+  .detalle {
+    font-size: 15px;
+    color: var(--texto-claro);
+  }
+</style>

@@ -1,0 +1,5 @@
+Inter — Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Space Grotesk — Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+Ambas se distribuyen bajo la SIL Open Font License, Version 1.1: https://openfontlicense.org
+Archivos descargados sin cambios de Google Fonts (subconjunto latino, woff2).

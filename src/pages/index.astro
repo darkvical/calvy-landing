@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Servicios from '../components/Servicios.astro';
+import Galeria from '../components/Galeria.astro';
+import Proceso from '../components/Proceso.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Cotizar from '../components/Cotizar.astro';
+import { CONTACTO, SITIO } from '../data/sitio';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITIO.nombre,
+  url: `${SITIO.url}/`,
+  logo: `${SITIO.url}/icon-512.png`,
+  image: `${SITIO.url}/og-image.png`,
+  description: SITIO.descripcion,
+  email: CONTACTO.correo,
+  telephone: CONTACTO.telefonoE164,
+  areaServed: { '@type': 'City', name: 'Lima' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITIO.ciudad,
+    addressCountry: 'PE',
+  },
+  knowsAbout: ['Merchandising corporativo', 'Regalos corporativos', 'Kits de bienvenida', 'Activaciones BTL', 'Stands para ferias'],
+};
+---
+<Base portada>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Hero />
+  <Servicios />
+  <Galeria />
+  <Proceso />
+  <Nosotros />
+  <Cotizar />
+</Base>

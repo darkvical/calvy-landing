@@ -1,0 +1,38 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Ilus from './Ilus.astro';
+import { NOSOTROS } from '../data/sitio';
+---
+<section id="nosotros" class="contenedor-ancho seccion nosotros">
+  <Ilus img="equipo" alt="Ilustración del equipo de Calvy trabajando en el taller" radio="var(--r-l)" class="imagen" />
+  <div class="texto">
+    <Eyebrow color="var(--marino)">Nosotros</Eyebrow>
+    <h2 class="titulo">Somos Calvy</h2>
+    {NOSOTROS.map((p) => <p class="texto-2 parrafo">{p}</p>)}
+  </div>
+</section>
+
+<style>
+  .nosotros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(32px, 5vw, 56px);
+    align-items: center;
+  }
+  .nosotros :global(.imagen) {
+    flex: 1 1 440px;
+    min-width: 0;
+    width: auto;
+  }
+  .texto {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .parrafo {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+</style>

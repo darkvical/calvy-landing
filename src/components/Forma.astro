@@ -1,0 +1,48 @@
+---
+/** Las 4 piezas del isotipo de Calvy, usadas como sistema visual. */
+import type { FormaTipo } from '../data/sitio';
+
+interface Props {
+  forma: FormaTipo;
+  color: string;
+  size?: number;
+  numero?: number;
+  numColor?: string;
+  class?: string;
+  style?: string;
+}
+
+const { forma, color, size = 14, numero, numColor = 'var(--marino)', class: clase, style } = Astro.props;
+const s = 48; // espacio de coordenadas
+const texto = {
+  cuarto: { x: 30, y: 38 },
+  circulo: { x: 24, y: 31 },
+  cuadrado: { x: 24, y: 31 },
+  media: { x: 24, y: 44 },
+}[forma];
+---
+<svg
+  width={size}
+  height={size}
+  viewBox={`0 0 ${s} ${s}`}
+  aria-hidden="true"
+  focusable="false"
+  class={clase}
+  style={style}
+>
+  {forma === 'cuarto' && <path d={`M0 ${s}A${s} ${s} 0 0 1 ${s} 0V${s}Z`} fill={color} />}
+  {forma === 'circulo' && <circle cx={s / 2} cy={s / 2} r={s / 2} fill={color} />}
+  {forma === 'cuadrado' && <rect width={s} height={s} rx="9" fill={color} />}
+  {forma === 'media' && <path d={`M0 ${s}A${s / 2} ${s / 2} 0 0 1 ${s} ${s}Z`} fill={color} />}
+  {numero !== undefined && (
+    <text
+      x={texto.x}
+      y={texto.y}
+      text-anchor="middle"
+      font-family="Space Grotesk, sans-serif"
+      font-weight="700"
+      font-size="18"
+      fill={numColor}
+    >{numero}</text>
+  )}
+</svg>

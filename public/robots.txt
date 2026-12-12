@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /gracias
+
+Sitemap: https://calvy.pe/sitemap-index.xml

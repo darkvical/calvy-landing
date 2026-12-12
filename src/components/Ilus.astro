@@ -1,0 +1,27 @@
+---
+/** Ilustración (o, en el futuro, foto real) dentro de un marco redondeado. */
+import { ilustraciones, type Ilustracion } from '../data/sitio';
+interface Props {
+  img: Ilustracion;
+  alt: string;
+  radio?: string;
+  ratio?: string;
+  eager?: boolean;
+  prioridad?: boolean;
+  class?: string;
+  style?: string;
+}
+const { img, alt, radio = 'var(--r-m)', ratio = '4 / 3', eager = false, prioridad = false, class: clase, style } = Astro.props;
+const src = ilustraciones[img];
+---
+<img
+  src={src.src}
+  alt={alt}
+  width="800"
+  height="600"
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={prioridad ? 'high' : undefined}
+  decoding="async"
+  class:list={['ph', clase]}
+  style={`aspect-ratio: ${ratio}; border-radius: ${radio};${style ?? ''}`}
+/>

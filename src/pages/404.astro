@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import Forma from '../components/Forma.astro';
+---
+<Base titulo="Página no encontrada · Calvy" descripcion="La página que buscas no existe." noindex>
+  <section class="seccion fondo-crema">
+    <div class="contenedor caja">
+      <div class="formas">
+        <Forma forma="cuarto" color="var(--marino)" size={40} />
+        <Forma forma="circulo" color="var(--coral)" size={40} />
+        <Forma forma="cuadrado" color="var(--amarillo)" size={40} />
+        <Forma forma="media" color="var(--verde)" size={40} />
+      </div>
+      <h1 class="titulo">No encontramos esta página</h1>
+      <p class="texto-2">Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+      <div class="ctas">
+        <a href="/" class="btn btn-marino">Ir al inicio</a>
+        <BotonWhatsApp origen="404">Cotiza por WhatsApp</BotonWhatsApp>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .caja {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 760px;
+    min-height: 50vh;
+    justify-content: center;
+  }
+  .formas {
+    display: flex;
+    gap: 8px;
+  }
+  .caja p {
+    font-size: 18px;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

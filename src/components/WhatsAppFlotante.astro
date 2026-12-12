@@ -1,0 +1,39 @@
+---
+import { waLink } from '../data/sitio';
+import IconoWhatsApp from './IconoWhatsApp.astro';
+---
+<a
+  href={waLink()}
+  target="_blank"
+  rel="noopener"
+  data-evento="whatsapp-flotante"
+  class="flotante"
+  aria-label="Cotiza por WhatsApp"
+>
+  <IconoWhatsApp size={26} />
+</a>
+<style>
+  .flotante {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .flotante {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: var(--whatsapp-texto);
+      box-shadow: 0 6px 20px rgba(11, 36, 22, 0.28);
+    }
+    .flotante:hover {
+      color: var(--whatsapp-texto);
+    }
+  }
+</style>

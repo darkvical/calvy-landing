@@ -1,0 +1,94 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Forma from './Forma.astro';
+import Ilus from './Ilus.astro';
+import Franja from './Franja.astro';
+---
+<section id="inicio" class="fondo-crema">
+  <div class="contenedor-ancho hero">
+    <div class="texto">
+      <Eyebrow color="var(--coral)">Merchandising corporativo y BTL · Lima</Eyebrow>
+      <h1 class="titulo">Merch y activaciones que ponen tu marca en manos de tu público.</h1>
+      <p class="sub">Diseñamos, producimos y entregamos regalos corporativos, kits de bienvenida y activaciones de marca para empresas.</p>
+      <div class="ctas">
+        <BotonWhatsApp origen="hero">Cotiza por WhatsApp</BotonWhatsApp>
+        <a href="#trabajos" class="btn btn-borde">Ver trabajos</a>
+      </div>
+    </div>
+    <div class="collage">
+      <Forma forma="cuarto" color="var(--amarillo)" size={120} class="deco deco-1" />
+      <Forma forma="circulo" color="var(--coral)" size={90} class="deco deco-2" />
+      <div class="grilla">
+        <Ilus img="kit" alt="Kit con libreta, taza, polo y tomatodo de marca dentro de una caja" ratio="16 / 10" radio="var(--r-l)" eager prioridad class="grande" />
+        <Ilus img="activacion" alt="Activación de marca con público" eager class="chica" />
+        <Ilus img="polo" alt="Polo con logo bordado" eager class="chica" />
+      </div>
+    </div>
+  </div>
+</section>
+<Franja />
+
+<style>
+  .hero {
+    padding-top: clamp(32px, 6vw, 72px);
+    padding-bottom: clamp(48px, 7vw, 88px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(32px, 5vw, 56px);
+    align-items: center;
+  }
+  .texto {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .sub {
+    font-size: clamp(17px, 1.6vw, 19px);
+    line-height: 1.55;
+    color: var(--texto-2);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .collage {
+    flex: 1 1 440px;
+    min-width: 0;
+    position: relative;
+  }
+  .collage :global(.deco) {
+    position: absolute;
+  }
+  .collage :global(.deco-1) {
+    left: -36px;
+    top: -36px;
+  }
+  .collage :global(.deco-2) {
+    right: -24px;
+    bottom: 120px;
+  }
+  .grilla {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .grilla :global(.grande) {
+    grid-column: 1 / span 2;
+  }
+
+  @media (max-width: 767px) {
+    .ctas :global(.btn) {
+      width: 100%;
+    }
+    .collage :global(.deco),
+    .grilla :global(.chica) {
+      display: none;
+    }
+  }
+</style>

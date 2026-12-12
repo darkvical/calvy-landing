@@ -1,0 +1,244 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { CONTACTO, waLink } from '../data/sitio';
+---
+<section id="cotizar" class="seccion fondo-crema">
+  <div class="contenedor fila">
+    <div class="texto">
+      <Eyebrow color="var(--coral)">Cotizar</Eyebrow>
+      <h2 class="titulo">¿Tienes un evento, campaña o fin de año en camino?</h2>
+      <p class="texto-2 lead">Cuéntanos qué necesitas, para quién y para cuándo.</p>
+      <div><BotonWhatsApp origen="cotizar">Escríbenos por WhatsApp</BotonWhatsApp></div>
+      <p class="texto-2 correo">o al correo <a href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a></p>
+    </div>
+
+    <form class="form" method="post" action="/api/cotizar" data-cotizar novalidate>
+      <h3 class="titulo full">¿Prefieres un formulario?</h3>
+
+      <div class="error-global full" data-error-global role="alert" hidden>
+        <p>
+          No pudimos enviar tu solicitud. Escríbenos por
+          <a href={waLink()} target="_blank" rel="noopener" data-evento="whatsapp-error">WhatsApp</a> o a
+          <a href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a>.
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="f-nombre">Nombre <span aria-hidden="true">*</span></label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="200" aria-describedby="e-nombre" />
+        <p class="msg" id="e-nombre" data-msg></p>
+      </div>
+      <div class="campo">
+        <label for="f-empresa">Empresa <span aria-hidden="true">*</span></label>
+        <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required maxlength="200" aria-describedby="e-empresa" />
+        <p class="msg" id="e-empresa" data-msg></p>
+      </div>
+      <div class="campo">
+        <label for="f-contacto">Correo o teléfono <span aria-hidden="true">*</span></label>
+        <input id="f-contacto" name="contacto" type="text" autocomplete="email" required maxlength="200" aria-describedby="e-contacto" />
+        <p class="msg" id="e-contacto" data-msg></p>
+      </div>
+      <div class="campo">
+        <label for="f-tipo">Qué necesitas <span aria-hidden="true">*</span></label>
+        <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
+          <option value="">Elige una opción</option>
+          <option>Merch</option>
+          <option>BTL</option>
+          <option>Ambos</option>
+        </select>
+        <p class="msg" id="e-tipo" data-msg></p>
+      </div>
+      <div class="campo">
+        <label for="f-cantidad">Cantidad aproximada</label>
+        <input id="f-cantidad" name="cantidad" type="text" placeholder="Ej.: 150 kits" maxlength="200" />
+      </div>
+      <div class="campo">
+        <label for="f-fecha">Fecha requerida</label>
+        <input id="f-fecha" name="fecha" type="date" />
+      </div>
+      <div class="campo full">
+        <label for="f-mensaje">Mensaje</label>
+        <textarea id="f-mensaje" name="mensaje" rows="4" maxlength="2000"></textarea>
+      </div>
+
+      <div class="trampa" aria-hidden="true">
+        <label for="f-website">No llenes este campo</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button type="submit" class="btn btn-marino full" data-enviar>Enviar solicitud</button>
+      <p class="aviso full">Al enviar aceptas nuestra <a href="/privacidad">política de privacidad</a>.</p>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var form = document.querySelector('[data-cotizar]');
+    if (!form) return;
+    var errorGlobal = form.querySelector('[data-error-global]');
+    var boton = form.querySelector('[data-enviar]');
+    var textoBoton = boton.textContent;
+
+    if (new URLSearchParams(location.search).get('error') === '1') errorGlobal.hidden = false;
+
+    var mensajes = {
+      nombre: 'Escribe tu nombre.',
+      empresa: 'Escribe el nombre de tu empresa.',
+      contacto: 'Déjanos un correo o teléfono para responderte.',
+      tipo: 'Elige qué necesitas.',
+    };
+
+    function validar() {
+      var primero = null;
+      Object.keys(mensajes).forEach(function (n) {
+        var campo = form.elements[n];
+        var msg = document.getElementById('e-' + n);
+        var vacio = !campo.value.trim();
+        campo.setAttribute('aria-invalid', vacio ? 'true' : 'false');
+        msg.textContent = vacio ? mensajes[n] : '';
+        if (vacio && !primero) primero = campo;
+      });
+      if (primero) primero.focus();
+      return !primero;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorGlobal.hidden = true;
+      if (!validar()) return;
+      boton.disabled = true;
+      boton.textContent = 'Enviando…';
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (!r.ok || !d.ok) throw new Error(d.error || 'error');
+          });
+        })
+        .then(function () {
+          location.href = '/gracias';
+        })
+        .catch(function () {
+          errorGlobal.hidden = false;
+          errorGlobal.scrollIntoView({ block: 'center' });
+          boton.disabled = false;
+          boton.textContent = textoBoton;
+        });
+    });
+  })();
+</script>
+
+<style>
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-start;
+  }
+  .texto {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .lead {
+    font-size: 18px;
+  }
+  .correo {
+    font-size: 15px;
+  }
+  .form {
+    flex: 1 1 520px;
+    min-width: 0;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--r-l);
+    padding: clamp(20px, 3vw, 32px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+  h3.titulo {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  input,
+  select,
+  textarea {
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--borde-campo);
+    border-radius: var(--r-s);
+    font: 400 16px var(--f-texto);
+    color: var(--marino);
+    background: var(--blanco);
+    width: 100%;
+  }
+  textarea {
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  [aria-invalid='true'] {
+    border-color: #b42318;
+    border-width: 2px;
+  }
+  .msg {
+    font-size: 13px;
+    color: #b42318;
+    min-height: 0;
+  }
+  .msg:empty {
+    display: none;
+  }
+  .error-global {
+    background: #fdecea;
+    border: 1px solid #f5c2bb;
+    color: #7a1a10;
+    border-radius: var(--r-s);
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+  .error-global a {
+    color: #7a1a10;
+    font-weight: 600;
+  }
+  .trampa {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .aviso {
+    font-size: 13px;
+    color: var(--texto-2);
+    text-align: center;
+  }
+  button[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  @media (max-width: 600px) {
+    .form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

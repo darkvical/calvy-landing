@@ -1,0 +1,27 @@
+---
+import Forma from './Forma.astro';
+interface Props {
+  color: string;
+  claro?: boolean;
+}
+const { color, claro = false } = Astro.props;
+---
+<p class:list={['eyebrow', { claro }]}>
+  <Forma forma="cuarto" color={color} size={14} />
+  <slot />
+</p>
+<style>
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .eyebrow.claro {
+    color: #c9d1e3;
+  }
+</style>

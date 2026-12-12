@@ -1,0 +1,234 @@
+/* Fuentes autoalojadas (OFL, ver /fonts/LICENCIAS.txt) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --marino: #1b2441;
+  --marino-hover: #0e1428;
+  --coral: #f26b4a;
+  --amarillo: #f5b83d;
+  --verde: #2a9d8f;
+  --crema: #f7f3ec;
+  --blanco: #ffffff;
+  --texto-2: #475569;
+  --texto-claro: #d5dbe8;
+  --borde: #e5e7eb;
+  --borde-suave: #eef0f3;
+  --borde-campo: #cbd2dc;
+  --whatsapp: #25d366;
+  --whatsapp-texto: #0b2416;
+  --ph: #eef0f4;
+
+  --f-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-titulo: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  --r-s: 12px;
+  --r-m: 20px;
+  --r-l: 24px;
+  --r-pill: 999px;
+
+  --ancho: 1136px;
+  --ancho-ancho: 1200px;
+  --pad-x: clamp(20px, 4vw, 32px);
+  --pad-seccion: clamp(64px, 9vw, 96px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--marino);
+  font-family: var(--f-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--marino);
+}
+a:hover {
+  color: var(--marino-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.titulo {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1.titulo {
+  font-size: clamp(34px, 5.2vw, 56px);
+  line-height: 1.04;
+}
+
+h2.titulo {
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.1;
+}
+
+.contenedor {
+  max-width: calc(var(--ancho) + 2 * var(--pad-x));
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.contenedor-ancho {
+  max-width: calc(var(--ancho-ancho));
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.seccion {
+  padding-top: var(--pad-seccion);
+  padding-bottom: var(--pad-seccion);
+}
+
+.fondo-crema {
+  background: var(--crema);
+}
+
+.texto-2 {
+  color: var(--texto-2);
+}
+
+.ph {
+  background: var(--ph);
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--marino);
+  color: var(--blanco);
+  font-weight: 600;
+  text-decoration: none;
+}
+.saltar:focus {
+  top: 12px;
+  color: var(--blanco);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-marino {
+  background: var(--marino);
+  color: var(--blanco);
+}
+.btn-marino:hover {
+  background: var(--marino-hover);
+  color: var(--blanco);
+}
+.btn-borde {
+  border: 1.5px solid var(--marino);
+  color: var(--marino);
+  background: transparent;
+}
+.btn-borde:hover {
+  background: var(--marino);
+  color: var(--blanco);
+}
+.btn-whatsapp {
+  background: var(--whatsapp);
+  color: var(--whatsapp-texto);
+  font-weight: 700;
+}
+.btn-whatsapp:hover {
+  background: #1fbe5a;
+  color: var(--whatsapp-texto);
+}
+
+.enlace-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}

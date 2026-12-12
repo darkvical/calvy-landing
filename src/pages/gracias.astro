@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import Forma from '../components/Forma.astro';
+---
+<Base titulo="Gracias · Calvy" descripcion="Recibimos tu solicitud de cotización." noindex>
+  <section class="seccion fondo-crema">
+    <div class="contenedor caja">
+      <Forma forma="circulo" color="var(--verde)" size={56} />
+      <h1 class="titulo">¡Gracias! Recibimos tu solicitud.</h1>
+      <p class="texto-2">Te contactaremos pronto. Si es urgente, escríbenos por WhatsApp.</p>
+      <div class="ctas">
+        <BotonWhatsApp origen="gracias">Escríbenos por WhatsApp</BotonWhatsApp>
+        <a href="/" class="btn btn-borde">Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .caja {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 760px;
+    min-height: 50vh;
+    justify-content: center;
+  }
+  .caja p {
+    font-size: 18px;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

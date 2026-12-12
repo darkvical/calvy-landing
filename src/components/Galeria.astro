@@ -1,0 +1,148 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Ilus from './Ilus.astro';
+import { GALERIA, waLink } from '../data/sitio';
+const filtros = [
+  { id: 'todos', texto: 'Todos' },
+  { id: 'merch', texto: 'Merch' },
+  { id: 'btl', texto: 'BTL' },
+];
+---
+<section id="trabajos" class="seccion fondo-crema">
+  <div class="contenedor pila">
+    <div class="cabeza">
+      <div class="titulos">
+        <Eyebrow color="var(--amarillo)">Trabajos</Eyebrow>
+        <h2 class="titulo">Lo que podemos hacer por ti</h2>
+      </div>
+      <div role="group" aria-label="Filtrar trabajos" class="filtro" data-filtro>
+        {filtros.map((f, i) => (
+          <button type="button" data-valor={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.texto}</button>
+        ))}
+      </div>
+    </div>
+
+    <ul class="grilla" data-galeria>
+      {GALERIA.map((g) => (
+        <li data-tipo={g.tipo}>
+          <article>
+            <Ilus img={g.img} alt={g.alt} />
+            <span class:list={['etiqueta', g.tipo]}>{g.tipo === 'merch' ? 'Merch' : 'BTL'}</span>
+            <h3 class="titulo">{g.titulo}</h3>
+            <p class="texto-2">{g.detalle}</p>
+            <a
+              href={waLink(`Hola, quiero cotizar ${g.titulo.toLowerCase()}`)}
+              target="_blank"
+              rel="noopener"
+              data-evento="whatsapp-galeria"
+              class="enlace-cta"
+            >Cotizar esto →<span class="sr-only">: {g.titulo}</span></a>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var grupo = document.querySelector('[data-filtro]');
+    var items = document.querySelectorAll('[data-galeria] > li');
+    if (!grupo) return;
+    grupo.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var v = b.getAttribute('data-valor');
+      grupo.querySelectorAll('button').forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      items.forEach(function (li) {
+        li.hidden = v !== 'todos' && li.getAttribute('data-tipo') !== v;
+      });
+    });
+  })();
+</script>
+
+<style>
+  .pila {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .titulos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+  }
+  .filtro {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--r-pill);
+  }
+  .filtro button {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--r-pill);
+    font: 600 15px var(--f-texto);
+    cursor: pointer;
+    background: transparent;
+    color: var(--marino);
+  }
+  .filtro button[aria-pressed='true'] {
+    background: var(--marino);
+    color: var(--blanco);
+  }
+  .grilla {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 36px 24px;
+  }
+  .grilla li[hidden] {
+    display: none;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    height: 100%;
+  }
+  .etiqueta {
+    margin-top: 6px;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--marino);
+  }
+  .etiqueta.merch {
+    background: var(--amarillo);
+  }
+  .etiqueta.btl {
+    background: var(--verde);
+  }
+  h3.titulo {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  article p {
+    font-size: 15px;
+  }
+  article .enlace-cta {
+    margin-top: auto;
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACTO } from '../data/sitio';
+const actualizada = '12 de diciembre de 2026';
+---
+<Base
+  titulo="Política de privacidad · Calvy"
+  descripcion="Cómo Calvy trata los datos personales que envías por el formulario de cotización de calvy.pe."
+>
+  <article class="contenedor seccion legal">
+    <h1 class="titulo">Política de privacidad</h1>
+    <p class="texto-2">Última actualización: {actualizada}</p>
+
+    <p>
+      En Calvy cuidamos los datos personales que nos compartes. Esta política explica qué datos recogemos en
+      <strong>calvy.pe</strong>, para qué los usamos y cómo puedes ejercer tus derechos, conforme a la Ley N.º 29733,
+      Ley de Protección de Datos Personales, y su reglamento.
+    </p>
+
+    <h2 class="titulo">1. Quién trata tus datos</h2>
+    <p>
+      El responsable del tratamiento es Calvy, con domicilio en Lima, Perú. Puedes escribirnos a
+      <a href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a> para cualquier consulta sobre tus datos.
+    </p>
+
+    <h2 class="titulo">2. Qué datos recogemos</h2>
+    <p>Cuando nos envías una solicitud de cotización por el formulario, recogemos:</p>
+    <ul>
+      <li>Nombre.</li>
+      <li>Empresa.</li>
+      <li>Correo electrónico o número de teléfono.</li>
+      <li>Lo que necesitas cotizar: tipo de servicio, cantidad aproximada, fecha requerida y mensaje.</li>
+    </ul>
+    <p>
+      Si nos escribes por WhatsApp o por correo, tratamos los datos que nos compartas en esa conversación con las mismas
+      finalidades. No usamos cookies de seguimiento ni publicidad. Medimos las visitas con Cloudflare Web Analytics, que
+      no usa cookies ni identifica a las personas.
+    </p>
+
+    <h2 class="titulo">3. Para qué los usamos</h2>
+    <ul>
+      <li>Responder tu solicitud y preparar una cotización.</li>
+      <li>Darte seguimiento comercial sobre esa solicitud y, si la aceptas, sobre el pedido.</li>
+    </ul>
+    <p>No usamos tus datos para otras finalidades ni te enviaremos publicidad sin tu consentimiento.</p>
+
+    <h2 class="titulo">4. Con quién los compartimos</h2>
+    <p>
+      No vendemos ni cedemos tus datos a terceros. Solo intervienen los proveedores técnicos que necesitamos para operar
+      el sitio y recibir tu mensaje: Cloudflare (alojamiento del sitio) y Resend (envío del correo con tu solicitud), y
+      nuestro proveedor de correo electrónico. Estos proveedores pueden almacenar datos fuera del Perú, con medidas de
+      seguridad adecuadas.
+    </p>
+
+    <h2 class="titulo">5. Cuánto tiempo los conservamos</h2>
+    <p>
+      Conservamos tus datos mientras sea necesario para atender tu solicitud y mantener la relación comercial, y como
+      máximo dos años desde nuestro último contacto, salvo que la ley nos obligue a conservarlos más tiempo (por ejemplo,
+      por obligaciones tributarias si se concreta una venta).
+    </p>
+
+    <h2 class="titulo">6. Tus derechos</h2>
+    <p>
+      Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, cancelación y oposición (derechos ARCO)
+      escribiendo a <a href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a> con el asunto "Datos personales". Te
+      responderemos dentro de los plazos que establece la ley. Si consideras que no atendimos tu pedido, puedes acudir a
+      la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.
+    </p>
+
+    <h2 class="titulo">7. Seguridad</h2>
+    <p>
+      El sitio usa conexión cifrada (HTTPS) y aplicamos medidas razonables para proteger tus datos frente a accesos no
+      autorizados, pérdida o alteración.
+    </p>
+
+    <h2 class="titulo">8. Cambios</h2>
+    <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización.</p>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    max-width: calc(760px + 2 * var(--pad-x));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    line-height: 1.65;
+  }
+  .legal h2.titulo {
+    font-size: 24px;
+    margin-top: 20px;
+  }
+  .legal ul {
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+</style>

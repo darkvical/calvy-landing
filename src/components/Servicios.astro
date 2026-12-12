@@ -1,0 +1,147 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Forma from './Forma.astro';
+import Ilus from './Ilus.astro';
+import { SERVICIOS, TRANSVERSALES } from '../data/sitio';
+---
+<section id="servicios" class="seccion">
+  <div class="contenedor pila">
+    <div class="cabeza">
+      <Eyebrow color="var(--verde)">Servicios</Eyebrow>
+      <h2 class="titulo">Dos formas de poner tu marca en manos de tu público</h2>
+    </div>
+
+    <div class="tarjetas">
+      {SERVICIOS.map((s) => (
+        <article class="tarjeta">
+          <div class="borde" style={`background: ${s.color}`}></div>
+          <div class="cuerpo">
+            <h3 class="titulo">{s.titulo}</h3>
+            <p class="texto-2 intro">{s.intro}</p>
+            <ul class="lineas">
+              {s.lineas.map((l) => (
+                <li>
+                  <Ilus img={l.img} alt="" radio="var(--r-s)" ratio="4 / 3" class="mini" />
+                  <div>
+                    <p class="nombre">{l.titulo}</p>
+                    <p class="detalle texto-2">{l.detalle}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <BotonWhatsApp variante="enlace" origen={s.id} mensaje={s.mensaje} class="cta">{s.cta}</BotonWhatsApp>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <ul class="transversales">
+      {TRANSVERSALES.map((t) => (
+        <li>
+          <Forma forma={t.forma} color={t.color} size={44} />
+          <div>
+            <p class="nombre-t">{t.titulo}</p>
+            <p class="detalle texto-2">{t.detalle}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pila {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .cabeza {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 720px;
+  }
+  .tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .tarjeta {
+    flex: 1 1 440px;
+    min-width: 0;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--r-l);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .borde {
+    height: 10px;
+  }
+  .cuerpo {
+    padding: 28px clamp(20px, 3vw, 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  h3.titulo {
+    font-size: 28px;
+  }
+  .intro {
+    margin-bottom: 14px;
+  }
+  .lineas {
+    list-style: none;
+    padding: 0;
+  }
+  .lineas li {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--borde-suave);
+  }
+  .lineas :global(.mini) {
+    width: 88px;
+    height: 66px;
+    flex: none;
+  }
+  .nombre,
+  .nombre-t {
+    font-weight: 600;
+  }
+  .nombre-t {
+    font-weight: 700;
+  }
+  .detalle {
+    font-size: 14px;
+  }
+  .cuerpo :global(.cta) {
+    margin-top: auto;
+    padding-top: 12px;
+    align-self: flex-start;
+  }
+  .transversales {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .transversales li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .transversales :global(svg) {
+    flex: none;
+  }
+</style>

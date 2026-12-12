@@ -1,0 +1,93 @@
+---
+import logoNeg from '../assets/logo/calvy-logo-negativo.svg';
+import { CONTACTO, PLANEO, SITIO, waLink } from '../data/sitio';
+import Franja from './Franja.astro';
+const anio = new Date().getFullYear();
+---
+<Franja />
+<footer class="footer">
+  <div class="contenedor">
+    <div class="columnas">
+      <div class="col">
+        <img src={logoNeg.src} alt="Calvy" width="128" height="40" class="logo" />
+        <p class="claro">{SITIO.frase}</p>
+      </div>
+      <div class="col">
+        <p class="cabecera">Contacto</p>
+        <a href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a>
+        <a href={waLink()} target="_blank" rel="noopener" data-evento="whatsapp-pie">WhatsApp {CONTACTO.whatsappVisible}</a>
+        <p class="claro">{CONTACTO.ubicacion}</p>
+      </div>
+      <div class="col">
+        <p class="cabecera">Productos de Calvy</p>
+        <a href={PLANEO.url}>{PLANEO.nombre} →</a>
+        <p class="claro">{PLANEO.descripcion}</p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© {anio} Calvy</p>
+      <a href="/privacidad">Privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--marino);
+    color: var(--blanco);
+    padding: 64px 0 32px;
+  }
+  .columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .col a {
+    color: var(--blanco);
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    align-self: flex-start;
+  }
+  .logo {
+    height: 40px;
+    width: auto;
+    margin-bottom: 6px;
+  }
+  .cabecera {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .claro {
+    color: var(--texto-claro);
+  }
+  .legal {
+    margin-top: 40px;
+    border-top: 1px solid #36406a;
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--texto-claro);
+  }
+  .legal a {
+    color: var(--texto-claro);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (max-width: 767px) {
+    .footer {
+      padding-bottom: 100px; /* espacio para el botón flotante */
+    }
+  }
+</style>

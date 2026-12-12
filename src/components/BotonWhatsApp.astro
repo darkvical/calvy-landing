@@ -1,0 +1,22 @@
+---
+import { waLink, MENSAJES } from '../data/sitio';
+import IconoWhatsApp from './IconoWhatsApp.astro';
+
+interface Props {
+  mensaje?: string;
+  origen: string;
+  variante?: 'boton' | 'enlace';
+  class?: string;
+}
+const { mensaje = MENSAJES.general, origen, variante = 'boton', class: clase } = Astro.props;
+---
+<a
+  href={waLink(mensaje)}
+  target="_blank"
+  rel="noopener"
+  data-evento={`whatsapp-${origen}`}
+  class:list={[variante === 'boton' ? 'btn btn-whatsapp' : 'enlace-cta', clase]}
+>
+  {variante === 'boton' && <IconoWhatsApp />}
+  <slot />
+</a>

@@ -1,0 +1,144 @@
+---
+import logo from '../assets/logo/calvy-logo.svg';
+import { NAV } from '../data/sitio';
+
+interface Props {
+  /** '' en la portada; '/' en otras páginas para que las anclas vuelvan a la portada. */
+  base?: string;
+}
+const { base = '' } = Astro.props;
+const inicio = base ? '/' : '#inicio';
+---
+<header class="header">
+  <div class="contenedor-ancho barra">
+    <a href={inicio} class="logo" aria-label="Calvy, ir al inicio">
+      <img src={logo.src} alt="Calvy" width="128" height="40" />
+    </a>
+
+    <nav class="nav-escritorio" aria-label="Principal">
+      {NAV.map((n) => <a href={`${base}${n.href}`}>{n.texto}</a>)}
+    </nav>
+    <a href={`${base}#cotizar`} class="btn btn-marino cotizar">Cotizar</a>
+
+    <details class="menu-movil">
+      <summary aria-label="Abrir menú">
+        <svg class="ico-abrir" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <svg class="ico-cerrar" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </summary>
+      <nav aria-label="Principal (móvil)" class="panel">
+        {NAV.map((n) => <a href={`${base}${n.href}`}>{n.texto}</a>)}
+        <a href={`${base}#cotizar`} class="btn btn-marino">Cotizar</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script is:inline>
+  document.querySelectorAll('.menu-movil .panel a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      a.closest('details').removeAttribute('open');
+    });
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .logo img {
+    height: 38px;
+    width: auto;
+  }
+  .nav-escritorio {
+    display: flex;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .nav-escritorio a {
+    text-decoration: none;
+    padding: 10px 0;
+  }
+  .nav-escritorio a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .cotizar {
+    min-height: 44px;
+    padding: 10px 22px;
+    font-size: 15px;
+  }
+  .menu-movil {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .nav-escritorio,
+    .cotizar {
+      display: none;
+    }
+    .menu-movil {
+      display: block;
+    }
+    .menu-movil summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      border-radius: var(--r-s);
+    }
+    .menu-movil summary::-webkit-details-marker {
+      display: none;
+    }
+    .ico-cerrar,
+    .menu-movil[open] .ico-abrir {
+      display: none;
+    }
+    .menu-movil[open] .ico-cerrar {
+      display: block;
+    }
+    .panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      box-shadow: 0 12px 24px rgba(27, 36, 65, 0.08);
+      padding: 8px var(--pad-x) 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel a:not(.btn) {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--borde-suave);
+    }
+    .panel .btn {
+      margin-top: 16px;
+    }
+  }
+</style>
