@@ -4,7 +4,20 @@
 TBD - created by archiving change redisenar-sitio-calvy. Update Purpose after archive.
 ## Requirements
 ### Requirement: Estructura de la portada
-La portada (`/`) SHALL presentar, en este orden: header, hero, franja de 4 colores, Servicios (`#servicios`), galería (`#trabajos`), Cómo trabajamos (`#proceso`), Nosotros (`#nosotros`), Cotizar (`#cotizar`), franja de 4 colores y pie. Los textos SHALL seguir el diseño `doc/Calvy · logo y sitio calvy.pe.html` con las adaptaciones de este spec.
+La portada (`/`) SHALL presentar, en este orden:
+1. header
+2. hero
+3. franja de 4 colores
+4. Servicios (`#servicios`)
+5. galería (`#trabajos`)
+6. Cómo trabajamos (`#proceso`)
+7. Nosotros (`#nosotros`)
+8. Herramientas propias (`#herramientas`)
+9. Cotizar (`#cotizar`)
+10. franja de 4 colores
+11. pie
+
+Los textos SHALL seguir el diseño `doc/Calvy · logo y sitio calvy.pe.html` con las adaptaciones de este spec.
 
 #### Scenario: Navegación por anclas
 - **WHEN** el visitante hace clic en "Servicios", "Trabajos", "Cómo trabajamos" o "Nosotros" en el header
@@ -13,6 +26,10 @@ La portada (`/`) SHALL presentar, en este orden: header, hero, franja de 4 color
 #### Scenario: Botón Cotizar del header
 - **WHEN** el visitante hace clic en "Cotizar" en el header
 - **THEN** la página se desplaza a `#cotizar`
+
+#### Scenario: Herramientas antes de Cotizar
+- **WHEN** el visitante baja desde Nosotros
+- **THEN** encuentra Herramientas propias y, a continuación, Cotizar
 
 ### Requirement: Sin datos no verificados
 La portada MUST NOT mostrar cifras, placeholders entre corchetes, logos o nombres de clientes, rubros de clientes, testimonios ni plazos de respuesta en horas o días.
@@ -73,11 +90,23 @@ La sección `#nosotros` SHALL mostrar la ilustración del equipo, el título "So
 - **THEN** no aparecen números de años, clientes ni proyectos
 
 ### Requirement: Pie de página
-El pie SHALL mostrar el logo en negativo, la frase "Merch y activaciones BTL para empresas, de la idea a la entrega.", el bloque Contacto (`contacto@calvy.pe` como `mailto:`, "WhatsApp +51 980 026 335" como enlace y "Lima, Perú"), el bloque "Productos de Calvy" con el enlace "Planeo →" a `https://planeo.calvy.pe`, el copyright con el año de compilación y el enlace a Privacidad. MUST NOT mostrar redes sociales, Términos, Libro de reclamaciones ni razón social o RUC mientras no existan.
+El pie SHALL mostrar:
+- el logo en negativo;
+- la frase "Merch y activaciones BTL para empresas, de la idea a la entrega.";
+- el bloque Contacto: `contacto@calvy.pe` como `mailto:`, "WhatsApp +51 980 026 335" como enlace y "Lima, Perú";
+- el bloque "Productos de Calvy", con un enlace "<Nombre> →" por cada app de `APPS`: "Planeo →" a `https://planeo.calvy.pe` y "Luquitas →" a `https://finanzas.calvy.pe`;
+- el copyright con el año de compilación;
+- el enlace a Privacidad.
+
+El pie MUST NOT mostrar redes sociales, Términos, Libro de reclamaciones ni razón social o RUC mientras no existan.
 
 #### Scenario: Año automático
 - **WHEN** se compila el sitio en 2027
 - **THEN** el pie dice "© 2027 Calvy"
+
+#### Scenario: Apps en el pie
+- **WHEN** el visitante mira el bloque "Productos de Calvy"
+- **THEN** ve los enlaces "Planeo →" y "Luquitas →" a sus URL
 
 ### Requirement: Marca y sistema visual
 El sitio SHALL usar el logo del kit `doc/calvy-logo-web` (horizontal a color en el header y en negativo en el pie), la paleta marino `#1B2441`, coral `#F26B4A`, amarillo `#F5B83D`, verde `#2A9D8F`, crema `#F7F3EC`, texto secundario `#475569`, Space Grotesk 700 para títulos e Inter para texto, con fuentes servidas desde el propio sitio. Las formas del isotipo (cuarto de círculo, círculo, cuadrado redondeado y media luna) SHALL usarse como viñetas de eyebrow, iconos de servicios transversales y fondos de los números del proceso.
