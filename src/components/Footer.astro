@@ -1,6 +1,6 @@
 ---
 import logoNeg from '../assets/logo/calvy-logo-negativo.svg';
-import { CONTACTO, PLANEO, SITIO, waLink } from '../data/sitio';
+import { APPS, CONTACTO, SITIO, waLink } from '../data/sitio';
 import Franja from './Franja.astro';
 const anio = new Date().getFullYear();
 ---
@@ -20,8 +20,7 @@ const anio = new Date().getFullYear();
       </div>
       <div class="col">
         <p class="cabecera">Productos de Calvy</p>
-        <a href={PLANEO.url}>{PLANEO.nombre} →</a>
-        <p class="claro">{PLANEO.descripcion}</p>
+        {APPS.map((app) => <a href={app.url}>{app.nombre} →</a>)}
       </div>
     </div>
     <div class="legal">

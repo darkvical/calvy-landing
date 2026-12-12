@@ -14,6 +14,8 @@ import regalos from '../assets/ilustraciones/regalos.svg';
 import sampling from '../assets/ilustraciones/sampling.svg';
 import stand from '../assets/ilustraciones/stand.svg';
 import textiles from '../assets/ilustraciones/textiles.svg';
+import iconoPlaneo from '../assets/apps/planeo.png';
+import iconoLuquitas from '../assets/apps/luquitas.png';
 
 export const ilustraciones = {
   activacion,
@@ -51,11 +53,27 @@ export const CONTACTO = {
   ubicacion: 'Lima, Perú',
 };
 
-export const PLANEO = {
-  nombre: 'Planeo',
-  url: 'https://planeo.calvy.pe',
-  descripcion: 'Organiza el trabajo de tu equipo.',
-};
+/**
+ * Apps propias de Calvy (vitrina: gratuitas y abiertas). La franja "Herramientas propias"
+ * y el pie recorren esta lista; para sumar una app, agrégala aquí con su ícono de 192 px.
+ * Las descripciones vienen del manifest de cada app.
+ */
+export const APPS = [
+  {
+    id: 'planeo',
+    nombre: 'Planeo',
+    descripcion: 'Organiza las actividades del día con tu equipo.',
+    url: 'https://planeo.calvy.pe',
+    icono: iconoPlaneo,
+  },
+  {
+    id: 'luquitas',
+    nombre: 'Luquitas',
+    descripcion: 'Tus cuentas, topes de gasto y metas de ahorro.',
+    url: 'https://finanzas.calvy.pe',
+    icono: iconoLuquitas,
+  },
+] as const;
 
 export const MENSAJES = {
   general: 'Hola, quiero cotizar con Calvy',

@@ -1,0 +1,87 @@
+---
+/** Franja "Herramientas propias": vitrina de las apps gratuitas de Calvy (lista APPS). */
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { APPS } from '../data/sitio';
+---
+<section id="herramientas" class="seccion">
+  <div class="contenedor">
+    <div class="cabecera">
+      <Eyebrow color="var(--verde)">Herramientas propias</Eyebrow>
+      <h2 class="titulo">Resolvemos cosas pequeñas, también con software</h2>
+      <p class="texto-2 bajada">Apps simples que hicimos para necesidades puntuales. Gratis y abiertas.</p>
+    </div>
+    <ul class="apps" role="list">
+      {APPS.map((app) => (
+        <li class="app">
+          <Image src={app.icono} alt="" width={112} height={112} loading="lazy" decoding="async" class="icono" />
+          <div class="info">
+            <h3 class="nombre">{app.nombre}</h3>
+            <p class="texto-2">{app.descripcion}</p>
+            <a href={app.url} target="_blank" rel="noopener" data-evento={`app-${app.id}`} class="enlace-cta abrir">
+              Abrir <span class="sr-only">{app.nombre} (se abre en una pestaña nueva)</span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+    margin-bottom: 32px;
+  }
+  .bajada {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .apps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+  }
+  @media (min-width: 1024px) {
+    .apps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .app {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--crema);
+    border-radius: var(--r-m);
+    padding: 20px;
+  }
+  .app :global(.icono) {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .nombre {
+    font-family: var(--f-titulo);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--marino);
+  }
+  .abrir {
+    align-self: flex-start;
+    margin-top: 4px;
+    gap: 4px;
+  }
+</style>
