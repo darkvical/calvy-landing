@@ -91,7 +91,7 @@ Cloudflare Pages conectado al repositorio de GitHub: comando `npm run build`, sa
 - **Analítica:** el beacon se activa desde el panel de Cloudflare. `PUBLIC_CF_BEACON_TOKEN` es opcional.
 
 ### 12. Workers con archivos estáticos en lugar de Pages
-El panel de Cloudflare ya lleva la importación desde GitHub a Workers, que es la opción recomendada para proyectos nuevos. El sitio sigue siendo estático: `wrangler.jsonc` publica `dist/` como assets (con `404-page` y `auto-trailing-slash`) y el Worker `worker/index.ts` solo atiende `/api/cotizar` (`run_worker_first: ["/api/*"]`). La lógica del formulario no cambió. Sigue en el plan gratuito. Donde este documento dice "Pages Function" o "panel de Pages", hoy aplica al Worker `calvy-landing`.
+El panel de Cloudflare ya lleva la importación desde GitHub a Workers, que es la opción recomendada para proyectos nuevos. El sitio sigue siendo estático: `wrangler.jsonc` publica `dist/` como assets (con `404-page` y `auto-trailing-slash`) y el Worker `worker/index.ts` atiende `/api/cotizar` y redirige `www.calvy.pe` a `calvy.pe` con 301. Por eso corre antes que los assets (`run_worker_first: true`), lo que entra holgado en el plan gratuito (100 000 peticiones al día). La lógica del formulario no cambió. Sigue en el plan gratuito. Donde este documento dice "Pages Function" o "panel de Pages", hoy aplica al Worker `calvy-landing`.
 
 ## Risks / Trade-offs
 

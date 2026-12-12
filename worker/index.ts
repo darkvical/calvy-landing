@@ -138,7 +138,13 @@ async function cotizar(request: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(request, env): Promise<Response> {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    // www.calvy.pe → calvy.pe (redirección permanente, conserva ruta y query).
+    if (url.hostname.startsWith('www.')) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
+    const { pathname } = url;
     if (pathname === '/api/cotizar') {
       if (request.method !== 'POST') {
         return new Response('Método no permitido', { status: 405, headers: { Allow: 'POST' } });
